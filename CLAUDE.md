@@ -19,5 +19,5 @@ Hosted on Netlify from this repo: every push to `main` goes live in about a minu
 - Prices: Compact 3x3m £16,995; Classic 5x3m £22,995; Grand 6x4m £28,995 ("Best value per m²"). Bespoke = price on application. Extras priced at survey.
 - Guarantees: 5-year structural (transferable), 20-year EPDM roof (manufacturer-backed), doors/windows 2 years, fixtures 1 year.
 - Cladding: composite only (slatted vertical; wood grain vertical or horizontal) in walnut, black, charcoal, light grey, beige. No timber cladding. No white in the 3D model.
-- Don't claim "fully insured" until insurance is confirmed. Planning: "in most cases" not needed, checked at free survey.
-- Never mention IJ Joiners.
+- Only publish claims the owners have confirmed in writing (e.g. insurance, accreditations). Planning: "in most cases" not needed, checked at free survey.
+- This repository is public: never commit passwords, API keys, customer details or private business notes.
