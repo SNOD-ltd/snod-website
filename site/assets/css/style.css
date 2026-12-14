@@ -378,3 +378,18 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
   .guarantee td.yr { grid-row: 1; grid-column: 2; }
 }
 .opt-note { margin-top: 12px; font-size: 13px; color: var(--soft); }
+
+/* Why Snod video */
+.why-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
+.why-copy { display: flex; flex-direction: column; gap: 24px; align-items: flex-start; }
+.why-video { position: relative; margin: 0; aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden; background: #000; }
+.why-video video { width: 100%; height: 100%; object-fit: cover; }
+.why-sound { position: absolute; right: 14px; top: 14px; display: inline-flex; align-items: center; gap: 10px; height: 42px; padding: 0 18px 0 14px; border: 0; border-radius: 999px; background: rgba(245, 242, 236, .92); color: var(--ink); font: 400 14px/1 "Outfit", sans-serif; letter-spacing: .02em; cursor: pointer; transition: background .25s; }
+.why-sound:hover { background: var(--gold); }
+.why-sound-icon { width: 18px; height: 18px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 9v6h4l5 4V5L7 9H3z'/%3E%3Cpath d='M16 9l5 6M21 9l-5 6' stroke='black' stroke-width='2' fill='none'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 9v6h4l5 4V5L7 9H3z'/%3E%3Cpath d='M16 9l5 6M21 9l-5 6' stroke='black' stroke-width='2' fill='none'/%3E%3C/svg%3E") center / contain no-repeat; }
+.why-sound[aria-pressed="true"] .why-sound-icon { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 9v6h4l5 4V5L7 9H3z'/%3E%3Cpath d='M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12' stroke='black' stroke-width='2' fill='none'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 9v6h4l5 4V5L7 9H3z'/%3E%3Cpath d='M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12' stroke='black' stroke-width='2' fill='none'/%3E%3C/svg%3E"); }
+@media (max-width: 900px) {
+  .why-grid { grid-template-columns: 1fr; }
+  .why-video { order: -1; margin: 0 calc(var(--pad) * -1); border-radius: 0; }
+  .why-sound { right: 10px; top: 10px; height: 36px; padding: 0 14px 0 11px; font-size: 13px; }
+}

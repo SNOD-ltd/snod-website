@@ -60,3 +60,45 @@
     note.hidden = false;
   }
 })();
+
+// "Why Snod" video: load only when near the screen, autoplay muted, tap for sound.
+(function () {
+  var fig = document.querySelector(".why-video");
+  if (!fig) return;
+  var v = fig.querySelector("video");
+  var b = fig.querySelector(".why-sound");
+  var label = b.querySelector(".why-sound-text");
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var loaded = false;
+  function load() {
+    if (loaded) return;
+    loaded = true;
+    v.src = v.getAttribute("data-src");
+    v.preload = "auto";
+    if (!reduce) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+  }
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { load(); if (!reduce && v.paused && v.muted) v.play().catch(function () {}); }
+        else if (loaded && v.muted) { v.pause(); }
+      });
+    }, { rootMargin: "200px 0px" });
+    io.observe(fig);
+  } else { load(); }
+  b.addEventListener("click", function () {
+    load();
+    if (v.muted) {
+      v.muted = false; v.currentTime = 0; v.loop = false;
+      v.play().catch(function () {});
+      b.setAttribute("aria-pressed", "true"); label.textContent = "Sound on";
+    } else {
+      v.muted = true; v.loop = true;
+      b.setAttribute("aria-pressed", "false"); label.textContent = "Tap for sound";
+    }
+  });
+  v.addEventListener("ended", function () {
+    v.muted = true; v.loop = true; v.play().catch(function () {});
+    b.setAttribute("aria-pressed", "false"); label.textContent = "Tap for sound";
+  });
+})();
