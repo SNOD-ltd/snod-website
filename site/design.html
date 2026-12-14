@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design yours in 3D | Snod</title>
+<meta name="description" content="Design your Snod garden room in 3D: choose the size, cladding colour, door frames and extras, and see the fixed, fully installed price.">
+<link rel="canonical" href="https://snod.scot/design">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Design yours in 3D | Snod">
+<meta property="og:description" content="Design your Snod garden room in 3D: choose the size, cladding colour, door frames and extras, and see the fixed, fully installed price.">
+<meta property="og:image" content="https://snod.scot/assets/img/og-image.png">
+<meta property="og:url" content="https://snod.scot/design">
+<meta name="theme-color" content="#F5F2EC">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/Outfit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Snod home">sn<svg viewBox="0 0 66 82" fill="none" aria-hidden="true"><path class="ring" d="M9 33 A24 24 0 0 1 57 33 V49 A24 24 0 0 1 9 49 Z" stroke-width="18"/><path d="M33 18 V64" stroke="#E6C27A" stroke-width="6"/></svg>d</a>
+    <button class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="garden-rooms.html">Garden rooms</a><a href="design.html" aria-current="page">Design yours</a><a href="how-it-works.html">How we build</a><a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a class="btn btn--sm" href="contact.html">Get a quote <span class="arr" aria-hidden="true">→</span></a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="designer">
+  <div class="viewer" id="viewer">
+    <span class="viewer-dims" id="viewer-dims">5.0m × 3.0m</span>
+    <span class="viewer-hint">Drag to turn · Illustrative only, final details confirmed at survey</span>
+  </div>
+  <aside class="panel">
+    <div class="stack"><p class="label">Design yours</p><h1 class="d3">Build your <em>Snod.</em></h1></div>
+    <div class="opt"><h3>Size</h3><div class="sizes"><button class="size-btn" data-room="compact" aria-pressed="false"><strong>The Compact</strong><span class="p">£16,995</span><small>3m × 3m · 9m²</small></button><button class="size-btn" data-room="classic" aria-pressed="true"><strong>The Classic</strong><span class="p">£22,995</span><small>5m × 3m · 15m²</small></button><button class="size-btn" data-room="grand" aria-pressed="false"><strong>The Grand</strong><span class="p">£28,995</span><small>6m × 4m · 24m²</small></button></div></div>
+    <div class="opt"><h3>Cladding style <span>both standard</span></h3><div class="styles"><button class="size-btn" data-style="Slatted" aria-pressed="true"><strong>Slatted</strong><small>Fluted composite, vertical</small></button><button class="size-btn" data-style="Wood grain" aria-pressed="false"><strong>Wood grain</strong><small>Composite boards, vertical or horizontal</small></button></div></div>
+    <div class="opt" id="grain-opt" hidden><h3>Wood grain direction</h3><div class="styles"><button class="size-btn" data-grain="Horizontal" aria-pressed="true"><strong>Horizontal</strong></button><button class="size-btn" data-grain="Vertical" aria-pressed="false"><strong>Vertical</strong></button></div></div>
+    <div class="opt"><h3>Colour <span id="cladding-name">Walnut</span></h3><div class="swatches"><button class="sw" style="--c:#5B3D2A" data-cladding="Walnut" aria-label="Walnut" aria-pressed="true"></button><button class="sw" style="--c:#202020" data-cladding="Black" aria-label="Black" aria-pressed="false"></button><button class="sw" style="--c:#45474A" data-cladding="Charcoal" aria-label="Charcoal" aria-pressed="false"></button><button class="sw" style="--c:#8F918E" data-cladding="Light grey" aria-label="Light grey" aria-pressed="false"></button><button class="sw" style="--c:#B8A88B" data-cladding="Beige" aria-label="Beige" aria-pressed="false"></button></div></div>
+    <div class="opt"><h3>Door frames <span id="frame-name">Black</span></h3><div class="swatches"><button class="sw" style="--c:#141414" data-frame="Black" aria-label="Black" aria-pressed="true"></button><button class="sw" style="--c:#3E4246" data-frame="Anthracite grey" aria-label="Anthracite grey" aria-pressed="false"></button></div><p class="opt-note">Other colours, including white, available on request.</p></div>
+    <div class="opt"><h3>Extras <span>add to the price</span></h3><div class="checks"><label><input type="checkbox" data-extra="Decking">Decking<span class=vis>Shown in 3D</span></label><label><input type="checkbox" data-extra="Outdoor lighting">Outdoor lighting<span class=vis>Shown in 3D</span></label><label><input type="checkbox" data-extra="Extra window">Extra window<span class=vis>Shown in 3D</span></label><label><input type="checkbox" data-extra="Sliding or bi-fold doors">Sliding or bi-fold doors</label><label><input type="checkbox" data-extra="Extra sockets & data">Extra sockets & data</label><label><input type="checkbox" data-extra="Upgraded flooring">Upgraded flooring</label><label><input type="checkbox" data-extra="Partition or bar area">Partition or bar area</label><label><input type="checkbox" data-extra="Media or feature wall">Media or feature wall</label></div></div>
+    <div class="summary">
+      <div class="row"><span id="sum-room">The Classic</span><span class="total"><span id="sum-price">£22,995</span><span class="plus" id="sum-plus" hidden> + extras</span></span></div>
+      <p><span id="sum-size">5m × 3m · 15m²</span> · <span id="sum-finish">Walnut cladding · Black frames</span></p>
+      <p>Extras: <span id="sum-extras">None added</span></p>
+      <p class="extras-note" id="extras-note" hidden>Extras will add to your total. Because the cost depends on your room and garden, we'll price them at your free survey and confirm them in writing before you book.</p>
+      <p>Fixed price, fully installed. Includes your choice of cladding, French doors, electrics, radiator, flooring and waste removal.</p>
+      <a class="btn" id="send-design" href="contact.html">Send me this design <span class="arr" aria-hidden="true">→</span></a>
+    </div>
+  </aside>
+</section>
+<script type="module" src="assets/js/design.js"></script>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="big">
+      <a class="logo" href="index.html" aria-label="Snod home">sn<svg viewBox="0 0 66 82" fill="none" aria-hidden="true"><path class="ring" d="M9 33 A24 24 0 0 1 57 33 V49 A24 24 0 0 1 9 49 Z" stroke-width="18"/><path d="M33 18 V64" stroke="#E6C27A" stroke-width="6"/></svg>d</a>
+      <p class="footer-slogan">CRAFTED FOR LIVING</p>
+    </div>
+    <div class="footer-grid">
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="garden-rooms.html">Garden rooms</a></li>
+          <li><a href="design.html">Design yours</a></li>
+          <li><a href="how-it-works.html">How we build</a></li>
+          <li><a href="about.html">About us</a></li>
+          <li><a href="contact.html">Get a quote</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:admin@snod.scot">admin@snod.scot</a></li>
+          <li><a href="https://www.instagram.com/snod.scot/" rel="noopener" target="_blank">Instagram · @snod.scot</a></li>
+          <li><a href="https://www.facebook.com/profile.php?id=61596395442613" rel="noopener" target="_blank">Facebook · Snod</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Where we build</h4>
+        <ul>
+          <li>Fife</li>
+          <li>Edinburgh &amp; the Lothians</li>
+          <li>The Central Belt</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-base">
+      <span>© 2026 Snod Ltd · Registered in Scotland · SC909363</span>
+      <a href="privacy.html">Privacy notice</a>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>

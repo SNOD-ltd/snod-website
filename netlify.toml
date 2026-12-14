@@ -1,0 +1,32 @@
+# Snod website: plain HTML, no build step.
+[build]
+  publish = "site"
+
+# snod.uk always goes to the main domain
+[[redirects]]
+  from = "https://snod.uk/*"
+  to = "https://snod.scot/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.snod.uk/*"
+  to = "https://snod.scot/:splat"
+  status = 301
+  force = true
+
+[[headers]]
+  for = "/assets/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/assets/media/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
