@@ -329,7 +329,7 @@ function renderSummary() {
   el("#viewer-dims").textContent = `${r.w}.0m × ${r.d}.0m`;
   const q = new URLSearchParams({ room: state.room, cladding: cladLabel(), frame: state.frame });
   if (ex.length) q.set("extras", ex.join(", "));
-  el("#send-design").href = `contact.html?${q.toString()}`;
+  el("#send-design").href = `/contact?${q.toString()}`;
 }
 
 function update() {
