@@ -63,7 +63,7 @@ em { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-w
 .menu-btn span { display: block; width: 26px; height: 1.5px; background: currentColor; margin: 6px 0; transition: transform .25s, opacity .25s; }
 @media (max-width: 900px) {
   .menu-btn { display: block; }
-  .nav { position: fixed; inset: 84px 0 0 0; background: var(--paper); color: var(--ink); flex-direction: column; align-items: flex-start; gap: 0; padding: 16px var(--pad) 40px; opacity: 0; pointer-events: none; transform: translateY(-6px); transition: opacity .25s, transform .25s; }
+  .nav { position: absolute; top: 100%; left: 0; right: 0; height: calc(100vh - 84px); height: calc(100dvh - 84px); overflow-y: auto; border-top: 1px solid var(--line); box-shadow: 0 24px 40px rgba(28, 28, 26, .12); background: var(--paper); color: var(--ink); flex-direction: column; align-items: flex-start; gap: 0; padding: 16px var(--pad) 40px; opacity: 0; pointer-events: none; transform: translateY(-6px); transition: opacity .25s, transform .25s; }
   .nav a:not(.btn) { width: 100%; padding: 20px 0; font-size: 30px; letter-spacing: -0.02em; border-bottom: 1px solid var(--line); }
   .nav a:not(.btn)::after { display: none; }
   .nav .btn { margin-top: 28px; }
