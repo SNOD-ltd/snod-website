@@ -11,11 +11,13 @@
       var open = document.body.classList.toggle("menu-open");
       btn.setAttribute("aria-expanded", open ? "true" : "false");
     });
-    document.querySelectorAll(".nav a").forEach(function (a) {
-      a.addEventListener("click", function () {
-        document.body.classList.remove("menu-open");
-        btn.setAttribute("aria-expanded", "false");
-      });
+    var closeMenu = function () {
+      document.body.classList.remove("menu-open");
+      btn.setAttribute("aria-expanded", "false");
+    };
+    document.querySelectorAll(".nav a").forEach(function (a) { a.addEventListener("click", closeMenu); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && document.body.classList.contains("menu-open")) { closeMenu(); btn.focus(); }
     });
   }
 
@@ -29,29 +31,27 @@
     items.forEach(function (el) { el.classList.add("in"); });
   }
 
-  // Pre-select a room on the enquiry form from ?room=compact etc.
+  // Pre-select a room on the enquiry form from ?room=compact etc. (any letter case)
   var params = new URLSearchParams(window.location.search);
-  var room = params.get("room");
-  if (room) {
-    var sel = document.querySelector('select[name="room"]');
-    if (sel) {
-      Array.prototype.forEach.call(sel.options, function (o) { if (o.value.toLowerCase().indexOf(room) === 0) sel.value = o.value; });
-    }
+  var clean = function (k) { return (params.get(k) || "").trim(); };
+  var room = clean("room").toLowerCase();
+  var sel = document.querySelector('select[name="room"]');
+  if (room && sel) {
+    Array.prototype.forEach.call(sel.options, function (o) { if (o.value.toLowerCase().indexOf(room) === 0) sel.value = o.value; });
   }
   // Carry a design from the 3D page into the enquiry
-  var parts = [];
+  var cap = function (t) { return t.charAt(0).toUpperCase() + t.slice(1); };
   ["cladding", "frame", "extras"].forEach(function (k) {
-    var v = params.get(k);
     var input = document.querySelector('input[name="' + k + '"]');
-    if (v && input) { input.value = v; }
+    if (input && clean(k)) input.value = clean(k);
   });
   var note = document.getElementById("design-note");
-  if (note && params.get("cladding")) {
-    var names = { compact: "The Compact", classic: "The Classic", grand: "The Grand" };
-    parts.push(names[room] || "Your room");
-    parts.push(params.get("cladding") + " cladding");
-    parts.push(params.get("frame") + " frames");
-    if (params.get("extras")) parts.push("Extras: " + params.get("extras"));
+  if (note && (clean("cladding") || clean("frame") || clean("extras"))) {
+    var names = { compact: "The Compact", classic: "The Classic", grand: "The Grand", custom: "A custom size" };
+    var parts = [names[room] || "Your room"];
+    if (clean("cladding")) parts.push(cap(clean("cladding")) + " cladding");
+    if (clean("frame")) parts.push(cap(clean("frame")) + " frames");
+    if (clean("extras")) parts.push("Extras: " + clean("extras"));
     note.textContent = "";
     var strong = document.createElement("strong");
     strong.textContent = "Your design: ";
@@ -101,4 +101,28 @@
     v.muted = true; v.loop = true; v.play().catch(function () {});
     b.setAttribute("aria-pressed", "false"); label.textContent = "Tap for sound";
   });
+})();
+
+// Background videos further down a page (data-lazy): load only when near the screen,
+// play muted while visible, pause when scrolled away. Poster only if the visitor prefers less motion.
+(function () {
+  var vids = document.querySelectorAll("video[data-lazy]");
+  if (!vids.length) return;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce) return;
+  var load = function (v) {
+    if (v.dataset.loaded) return;
+    v.dataset.loaded = "1";
+    v.querySelectorAll("source[data-src]").forEach(function (src) { src.src = src.getAttribute("data-src"); });
+    v.load();
+  };
+  if (!("IntersectionObserver" in window)) { vids.forEach(function (v) { load(v); v.play().catch(function () {}); }); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      var v = e.target;
+      if (e.isIntersecting) { load(v); var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+      else if (v.dataset.loaded) { v.pause(); }
+    });
+  }, { rootMargin: "200px 0px" });
+  vids.forEach(function (v) { io.observe(v); });
 })();
